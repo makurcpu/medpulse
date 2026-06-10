@@ -1,0 +1,23 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* MedPulse Brand Colors */
+  --medpulse-primary: #DC2626;
+  --medpulse-secondary: #16A34A;
+  --medpulse-accent: #0891B2;
+  
+  --color-emergency: #DC2626;
+  --color-urgent: #F59E0B;
+  --color-important: #3B82F6;
+  --color-routine: #10B981;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+.font-heading {
+  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}

@@ -1,0 +1,123 @@
+{
+  "brand": {
+    "name": "MedPulse",
+    "tagline": "Healthcare Access at Your Fingertips"
+  },
+  "common": {
+    "search": "Search",
+    "filter": "Filter",
+    "location": "Location",
+    "emergency": "Emergency",
+    "yes": "Yes",
+    "no": "No",
+    "cancel": "Cancel",
+    "save": "Save",
+    "close": "Close",
+    "loading": "Loading...",
+    "error": "Error",
+    "success": "Success",
+    "back": "Back",
+    "next": "Next",
+    "submit": "Submit",
+    "language": "Language"
+  },
+  "location": {
+    "county": "County",
+    "constituency": "Constituency",
+    "ward": "Ward",
+    "detect_location": "Detect My Location",
+    "select_location": "Select Location",
+    "near_me": "Near Me",
+    "distance": "Distance"
+  },
+  "facility": {
+    "hospital": "Hospital",
+    "clinic": "Clinic",
+    "pharmacy": "Pharmacy",
+    "laboratory": "Laboratory",
+    "ambulance": "Ambulance",
+    "emergency_center": "Emergency Center",
+    "health_post": "Health Post",
+    "emergency_room": "Emergency Room",
+    "maternity": "Maternity",
+    "surgery": "Surgery",
+    "icu": "ICU",
+    "pediatrics": "Pediatrics",
+    "dental": "Dental",
+    "ophthalmology": "Ophthalmology",
+    "find_facilities": "Find Healthcare Facilities",
+    "search_placeholder": "Search for hospitals, clinics, pharmacies...",
+    "open_now": "Open Now",
+    "open_24_7": "Open 24/7",
+    "available_beds": "Available Beds",
+    "wheelchair_accessible": "Wheelchair Accessible",
+    "accepts_insurance": "Accepts Insurance",
+    "call_facility": "Call Facility",
+    "get_directions": "Get Directions",
+    "view_details": "View Details"
+  },
+  "urgency": {
+    "critical": "CRITICAL! Call 999 immediately",
+    "urgent": "Urgent - See a doctor within 1 hour",
+    "important": "Important - Visit a clinic within 24 hours",
+    "routine": "Routine - Schedule an appointment"
+  },
+  "hotlines": {
+    "emergency_header": "Emergency Hotlines",
+    "emergency": "Kenya Emergency",
+    "international": "International Emergency",
+    "ambulance": "Ambulance",
+    "police": "Police",
+    "call_now": "Call Now"
+  },
+  "chat": {
+    "title": "Health Assistant",
+    "placeholder": "Describe your symptoms here...",
+    "send": "Send",
+    "disclaimer": "I am not a doctor. Please see a real doctor for a complete examination.",
+    "thinking": "Thinking...",
+    "escalate": "Speak to Agent",
+    "new_session": "New Conversation"
+  },
+  "symptoms": {
+    "title": "Symptoms",
+    "describe_symptoms": "Describe your symptoms",
+    "chest_pain": "Chest pain",
+    "difficulty_breathing": "Difficulty breathing",
+    "fever": "Fever",
+    "headache": "Headache",
+    "cough": "Cough",
+    "fatigue": "Fatigue",
+    "nausea": "Nausea",
+    "vomiting": "Vomiting",
+    "diarrhea": "Diarrhea",
+    "abdominal_pain": "Abdominal pain"
+  },
+  "home": {
+    "hero": {
+      "title": "Find Healthcare Services Near You",
+      "subtitle": "Hospitals, Clinics, and Emergency Assistance"
+    },
+    "features": {
+      "find_facilities": "Find Healthcare Facilities",
+      "find_facilities_desc": "Find hospitals, clinics, and pharmacies near you",
+      "ai_chatbot": "AI Assistant",
+      "ai_chatbot_desc": "Get quick advice about your symptoms",
+      "ambulance": "Ambulance",
+      "ambulance_desc": "Call and track ambulances"
+    }
+  },
+  "referral": {
+    "title": "Referral",
+    "from": "From",
+    "to": "To",
+    "specialization": "Specialization",
+    "notes": "Notes"
+  },
+  "errors": {
+    "location_permission_denied": "Location permission denied",
+    "location_unavailable": "Location unavailable",
+    "network_error": "Network error. Please try again.",
+    "something_went_wrong": "Something went wrong"
+  }
+}

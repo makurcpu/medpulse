@@ -1,0 +1,123 @@
+{
+  "brand": {
+    "name": "MedPulse",
+    "tagline": "Afya Yako, Msaada Wako"
+  },
+  "common": {
+    "search": "Tafuta",
+    "filter": "Chuja",
+    "location": "Mahali",
+    "emergency": "Dharura",
+    "yes": "Ndiyo",
+    "no": "Hapana",
+    "cancel": "Ghairi",
+    "save": "Hifadhi",
+    "close": "Funga",
+    "loading": "Inapakia...",
+    "error": "Hitilafu",
+    "success": "Imefanikiwa",
+    "back": "Rudi",
+    "next": "Ifuatayo",
+    "submit": "Wasilisha",
+    "language": "Lugha"
+  },
+  "location": {
+    "county": "Kaunti",
+    "constituency": "Jimbo",
+    "ward": "Wadi",
+    "detect_location": "Gundua Mahali Pangu",
+    "select_location": "Chagua Mahali",
+    "near_me": "Karibu Nami",
+    "distance": "Umbali"
+  },
+  "facility": {
+    "hospital": "Hospitali",
+    "clinic": "Kliniki",
+    "pharmacy": "Duka la Dawa",
+    "laboratory": "Maabara",
+    "ambulance": "Gari la Wagonjwa",
+    "emergency_center": "Kituo cha Dharura",
+    "health_post": "Kituo cha Afya",
+    "emergency_room": "Chumba cha Dharura",
+    "maternity": "Uzazi",
+    "surgery": "Upasuaji",
+    "icu": "ICU",
+    "pediatrics": "Watoto",
+    "dental": "Meno",
+    "ophthalmology": "Macho",
+    "find_facilities": "Tafuta Vituo vya Afya",
+    "search_placeholder": "Tafuta hospitali, kliniki, duka la dawa...",
+    "open_now": "Wazi Sasa",
+    "open_24_7": "Wazi Masaa 24",
+    "available_beds": "Vitanda Vilivyopo",
+    "wheelchair_accessible": "Inaweza Kutumika na Kiti cha Magurudumu",
+    "accepts_insurance": "Inakubali Bima",
+    "call_facility": "Piga Simu",
+    "get_directions": "Pata Maelekezo",
+    "view_details": "Tazama Maelezo"
+  },
+  "urgency": {
+    "critical": "DHARURA SANA! Piga simu 999 sasa hivi",
+    "urgent": "Inahitaji kuonana na daktari ndani ya saa 1",
+    "important": "Tembelea kliniki ndani ya masaa 24",
+    "routine": "Panga miadi ya kawaida"
+  },
+  "hotlines": {
+    "emergency_header": "Nambari za Dharura",
+    "emergency": "Dharura ya Kenya",
+    "international": "Dharura ya Kimataifa",
+    "ambulance": "Gari la Wagonjwa",
+    "police": "Polisi",
+    "call_now": "Piga Simu Sasa"
+  },
+  "chat": {
+    "title": "Msaidizi wa Afya",
+    "placeholder": "Eleza dalili zako hapa...",
+    "send": "Tuma",
+    "disclaimer": "Mimi si daktari. Tafadhali muone daktari wa kweli kwa uchunguzi kamili.",
+    "thinking": "Inafikiri...",
+    "escalate": "Ongea na Mwakilishi",
+    "new_session": "Mazungumzo Mapya"
+  },
+  "symptoms": {
+    "title": "Dalili",
+    "describe_symptoms": "Eleza dalili zako",
+    "chest_pain": "Maumivu ya kifua",
+    "difficulty_breathing": "Shida ya kupumua",
+    "fever": "Homa",
+    "headache": "Maumivu ya kichwa",
+    "cough": "Kikohozi",
+    "fatigue": "Uchovu",
+    "nausea": "Kichefuchefu",
+    "vomiting": "Kutapika",
+    "diarrhea": "Kuhara",
+    "abdominal_pain": "Maumivu ya tumbo"
+  },
+  "home": {
+    "hero": {
+      "title": "Tafuta Huduma za Afya Karibu Nawe",
+      "subtitle": "Hospitali, Kliniki, na Msaada wa Dharura"
+    },
+    "features": {
+      "find_facilities": "Tafuta Vituo vya Afya",
+      "find_facilities_desc": "Pata hospitali, kliniki, na maduka ya dawa karibu nawe",
+      "ai_chatbot": "Msaidizi wa AI",
+      "ai_chatbot_desc": "Pata ushauri wa haraka kuhusu dalili zako",
+      "ambulance": "Gari la Wagonjwa",
+      "ambulance_desc": "Piga simu na ufuatilie gari la wagonjwa"
+    }
+  },
+  "referral": {
+    "title": "Rufaa",
+    "from": "Kutoka",
+    "to": "Kwenda",
+    "specialization": "Utaalamu",
+    "notes": "Maelezo"
+  },
+  "errors": {
+    "location_permission_denied": "Ruhusa ya mahali ilikataliwa",
+    "location_unavailable": "Mahali hayapatikani",
+    "network_error": "Hitilafu ya mtandao. Tafadhali jaribu tena.",
+    "something_went_wrong": "Kuna kitu kimekwenda vibaya"
+  }
+}
