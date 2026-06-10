@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { POST as searchFacilities } from '../search/route';
 
 // Reuse the search route logic with simplified params
 export async function POST(req: NextRequest) {
@@ -18,10 +19,7 @@ export async function POST(req: NextRequest) {
       body: JSON.stringify({ latitude, longitude, maxDistance }),
     });
 
-    const { default: searchHandler } = await import('../search/route');
-    return searchHandler.POST
-      ? searchHandler.POST(new NextRequest(searchReq))
-      : NextResponse.json({ success: false, error: { message: 'Handler not found' } }, { status: 500 });
+    return searchFacilities(new NextRequest(searchReq));
   } catch (err: any) {
     return NextResponse.json(
       { success: false, error: { message: err.message ?? 'Failed' } },

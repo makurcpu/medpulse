@@ -45,7 +45,7 @@ export function isOpenNow(
 
   const now = new Date();
   const dayOfWeek = now
-    .toLocaleDateString('en-US', { weekday: 'lowercase' })
+    .toLocaleDateString('en-US', { weekday: 'long' })
     .toLowerCase();
   const currentTime = `${now.getHours().toString().padStart(2, '0')}:${now
     .getMinutes()
