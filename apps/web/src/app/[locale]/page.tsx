@@ -34,7 +34,7 @@ export default function HomePage({ params: { locale } }: { params: { locale: str
               🏥 {t('facility.find_facilities')}
             </Link>
             <Link
-              href={`/${locale}/chat`}
+              href={`/${locale}/assistant`}
               className="bg-green-600 text-white px-8 py-3 rounded-lg font-bold hover:bg-green-700 transition"
             >
               🤖 {t('chat.title')}
@@ -61,13 +61,13 @@ export default function HomePage({ params: { locale } }: { params: { locale: str
               icon="🤖"
               title={t('home.features.ai_chatbot')}
               description={t('home.features.ai_chatbot_desc')}
-              href={`/${locale}/chat`}
+              href={`/${locale}/assistant`}
             />
             <FeatureCard
               icon="🚑"
               title={t('home.features.ambulance')}
               description={t('home.features.ambulance_desc')}
-              href={`/${locale}/ambulance`}
+              href={`/${locale}/facilities`}
             />
           </div>
         </div>

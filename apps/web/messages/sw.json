@@ -119,5 +119,49 @@
     "location_unavailable": "Mahali hayapatikani",
     "network_error": "Hitilafu ya mtandao. Tafadhali jaribu tena.",
     "something_went_wrong": "Kuna kitu kimekwenda vibaya"
+  },
+  "nav": {
+    "facilities": "Tafuta Vituo",
+    "assistant": "Msaidizi wa Afya"
+  },
+  "auth": {
+    "sign_in": "Ingia",
+    "sign_up": "Fungua Akaunti",
+    "sign_out": "Toka",
+    "login_title": "Karibu Tena",
+    "login_subtitle": "Ingia ili kupata huduma za MedPulse",
+    "signup_title": "Fungua Akaunti Yako",
+    "signup_subtitle": "Jiunge na MedPulse kupata huduma karibu nawe",
+    "full_name": "Jina Kamili",
+    "email": "Barua Pepe",
+    "password": "Nenosiri",
+    "confirm_password": "Thibitisha Nenosiri",
+    "password_hint": "Angalau herufi 6",
+    "password_too_short": "Nenosiri liwe na angalau herufi 6",
+    "passwords_mismatch": "Manenosiri hayalingani",
+    "no_account": "Huna akaunti?",
+    "have_account": "Una akaunti tayari?",
+    "confirm_email": "Akaunti imeundwa! Tafadhali angalia barua pepe yako kuthibitisha akaunti, kisha uingie."
+  },
+  "facilities_page": {
+    "subtitle": "Hospitali, kliniki na maduka ya dawa katika eneo la Jiji Kuu la Nairobi",
+    "metro_title": "Jiji Kuu la Nairobi",
+    "metro_hint": "Chagua mji au eneo kutafuta vituo vilivyo karibu",
+    "all_types": "Aina Zote",
+    "showing_near": "Inaonyesha vituo karibu na",
+    "empty_prompt": "Gundua mahali pako au chagua mji hapo juu kupata vituo vya afya karibu nawe.",
+    "no_results": "Hakuna vituo vilivyopatikana katika eneo hili bado. Jaribu mji wa karibu au ondoa kichujio."
+  },
+  "assistant": {
+    "subtitle": "Pata mwongozo wa haraka na wa faragha kuhusu dalili zako",
+    "how_it_works": "Jinsi inavyofanya kazi",
+    "point_describe": "Eleza dalili zako kwa Kiswahili au Kiingereza",
+    "point_guidance": "Pata mwongozo rahisi wa nini cha kufanya",
+    "point_urgency": "Elewa jinsi hali yako ilivyo ya dharura",
+    "point_facilities": "Elekezwa kwa aina sahihi ya kituo",
+    "safety_title": "Tahadhari Muhimu",
+    "emergency_note": "Wakati wa dharura, piga simu 999 au 112 mara moja.",
+    "empty_state": "Niambie unavyojisikia nami nitakusaidia. Kwa mfano: 'Nina homa na maumivu ya kichwa tangu jana.'",
+    "i_have": "Nina"
   }
 }

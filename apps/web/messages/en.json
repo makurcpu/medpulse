@@ -119,5 +119,49 @@
     "location_unavailable": "Location unavailable",
     "network_error": "Network error. Please try again.",
     "something_went_wrong": "Something went wrong"
+  },
+  "nav": {
+    "facilities": "Find Facilities",
+    "assistant": "Health Assistant"
+  },
+  "auth": {
+    "sign_in": "Sign In",
+    "sign_up": "Create Account",
+    "sign_out": "Sign Out",
+    "login_title": "Welcome Back",
+    "login_subtitle": "Sign in to access MedPulse services",
+    "signup_title": "Create Your Account",
+    "signup_subtitle": "Join MedPulse to find care near you",
+    "full_name": "Full Name",
+    "email": "Email",
+    "password": "Password",
+    "confirm_password": "Confirm Password",
+    "password_hint": "At least 6 characters",
+    "password_too_short": "Password must be at least 6 characters",
+    "passwords_mismatch": "Passwords do not match",
+    "no_account": "Don't have an account?",
+    "have_account": "Already have an account?",
+    "confirm_email": "Account created! Please check your email to confirm your account, then sign in."
+  },
+  "facilities_page": {
+    "subtitle": "Hospitals, clinics and pharmacies across the Nairobi Metropolitan area",
+    "metro_title": "Nairobi Metropolitan",
+    "metro_hint": "Pick a town or area to search nearby facilities",
+    "all_types": "All Types",
+    "showing_near": "Showing facilities near",
+    "empty_prompt": "Detect your location or pick a town above to find healthcare facilities near you.",
+    "no_results": "No facilities found in this area yet. Try a nearby town or remove the filter."
+  },
+  "assistant": {
+    "subtitle": "Get quick, private guidance about your symptoms",
+    "how_it_works": "How it works",
+    "point_describe": "Describe your symptoms in Swahili or English",
+    "point_guidance": "Get clear, simple guidance on what to do next",
+    "point_urgency": "Understand how urgent your situation may be",
+    "point_facilities": "Get pointed toward the right kind of facility",
+    "safety_title": "Important Safety Notice",
+    "emergency_note": "In an emergency, call 999 or 112 immediately.",
+    "empty_state": "Tell me how you are feeling and I will help guide you. For example: 'I have had a fever and headache since yesterday.'",
+    "i_have": "I have"
   }
 }

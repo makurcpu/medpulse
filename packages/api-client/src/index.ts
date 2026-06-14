@@ -55,8 +55,14 @@ export class MedPulseClient {
         };
       }
 
-      const data = await response.json();
-      return { success: true, data };
+      const json = await response.json();
+      // API routes already return an { success, data } envelope. Pass it
+      // through directly so callers get the payload at `response.data`
+      // instead of a double-wrapped object.
+      if (json && typeof json === 'object' && 'success' in json) {
+        return json as ApiResponse<T>;
+      }
+      return { success: true, data: json as T };
     } catch (error) {
       return {
         success: false,

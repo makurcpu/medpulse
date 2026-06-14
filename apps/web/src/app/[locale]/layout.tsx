@@ -1,5 +1,7 @@
 import { NextIntlClientProvider } from 'next-intl';
 import { getMessages } from 'next-intl/server';
+import { AuthProvider } from '@/lib/auth/AuthProvider';
+import { Header } from '@/components/Header';
 import '../globals.css';
 
 export default async function LocaleLayout({
@@ -19,7 +21,10 @@ export default async function LocaleLayout({
       </head>
       <body>
         <NextIntlClientProvider messages={messages} locale={locale}>
-          {children}
+          <AuthProvider>
+            <Header locale={locale} />
+            {children}
+          </AuthProvider>
         </NextIntlClientProvider>
       </body>
     </html>
