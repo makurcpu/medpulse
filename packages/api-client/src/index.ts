@@ -45,12 +45,16 @@ export class MedPulseClient {
       });
 
       if (!response.ok) {
-        const error = await response.json().catch(() => ({ message: 'Unknown error' }));
+        const body = await response.json().catch(() => null);
+        // Routes return errors as { success: false, error: { message, code } },
+        // but some may return a flat { message }. Handle both.
+        const message =
+          body?.error?.message || body?.message || `Request failed (${response.status})`;
         return {
           success: false,
           error: {
-            message: error.message || 'Request failed',
-            code: error.code,
+            message,
+            code: body?.error?.code || body?.code,
           },
         };
       }

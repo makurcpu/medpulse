@@ -32,14 +32,14 @@ BEGIN
   RETURN QUERY
   SELECT
     f.id,
-    CASE WHEN lang = 'sw' AND f.name_sw IS NOT NULL THEN f.name_sw ELSE f.name_en END,
+    (CASE WHEN lang = 'sw' AND f.name_sw IS NOT NULL THEN f.name_sw ELSE f.name_en END)::text,
     f.type,
     ST_Distance(
       f.location,
       ST_SetSRID(ST_Point(lon, lat), 4326)::geography
     ) as distance,
-    CASE WHEN lang = 'sw' AND w.name_sw IS NOT NULL THEN w.name_sw ELSE w.name_en END,
-    CASE WHEN lang = 'sw' AND co.name_sw IS NOT NULL THEN co.name_sw ELSE co.name_en END,
+    (CASE WHEN lang = 'sw' AND w.name_sw IS NOT NULL THEN w.name_sw ELSE w.name_en END)::text,
+    (CASE WHEN lang = 'sw' AND co.name_sw IS NOT NULL THEN co.name_sw ELSE co.name_en END)::text,
     f.phone,
     f.is_24_7 OR f.availability = 'open'
   FROM facilities f
