@@ -29,6 +29,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   React.useEffect(() => {
     let active = true;
 
+    if (!supabase) {
+      setLoading(false);
+      return;
+    }
+
     supabase.auth.getSession().then(({ data }) => {
       if (!active) return;
       setSession(data.session);
@@ -48,8 +53,13 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     };
   }, [supabase]);
 
+  const notConfigured: AuthResult = {
+    error: 'Authentication is not configured yet. Please try again later.',
+  };
+
   const signIn = React.useCallback(
     async (email: string, password: string): Promise<AuthResult> => {
+      if (!supabase) return notConfigured;
       const { error } = await supabase.auth.signInWithPassword({ email, password });
       return { error: error?.message ?? null };
     },
@@ -58,6 +68,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const signUp = React.useCallback(
     async (email: string, password: string, fullName: string): Promise<AuthResult> => {
+      if (!supabase) return notConfigured;
       const { data, error } = await supabase.auth.signUp({
         email,
         password,
@@ -72,6 +83,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   );
 
   const signOut = React.useCallback(async () => {
+    if (!supabase) return;
     await supabase.auth.signOut();
   }, [supabase]);
 

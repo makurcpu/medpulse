@@ -17,7 +17,17 @@ export default async function LocaleLayout({
     <html lang={locale}>
       <head>
         <title>MedPulse - Kenya Emergency Healthcare Access</title>
-        <meta name="description" content="Tafuta huduma za afya karibu nawe. Find healthcare services near you." />
+        <meta
+          name="description"
+          content="Tafuta huduma za afya karibu nawe. Find verified hospitals, clinics, pharmacies, ambulances and 24/7 emergency help across Kenya."
+        />
+        <meta name="theme-color" content="#0891b2" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap"
+          rel="stylesheet"
+        />
       </head>
       <body>
         <NextIntlClientProvider messages={messages} locale={locale}>
