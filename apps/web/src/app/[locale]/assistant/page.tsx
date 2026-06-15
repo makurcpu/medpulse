@@ -3,7 +3,6 @@
 import React from 'react';
 import { useTranslations } from 'next-intl';
 import { Button, Card, Input, LoadingSpinner } from '@medpulse/ui';
-import { RequireAuth } from '@/lib/auth/RequireAuth';
 
 interface ChatMsg {
   role: 'user' | 'assistant';
@@ -59,42 +58,58 @@ function AssistantInner({ locale }: { locale: string }) {
   ];
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      <section className="bg-gradient-to-r from-green-600 to-cyan-600 text-white py-10">
+    <div className="min-h-screen bg-[#f6fbfc]">
+      <section className="relative isolate overflow-hidden bg-gradient-to-br from-emerald-700 via-brand-800 to-brand-950 py-14 text-white">
+        <div className="absolute inset-0 -z-10 bg-hero-mesh" />
+        <div className="absolute inset-0 -z-10 medical-cross-pattern opacity-30" />
         <div className="container mx-auto px-4">
-          <h1 className="text-3xl font-bold mb-2">🤖 {t('chat.title')}</h1>
-          <p className="opacity-90">{t('assistant.subtitle')}</p>
+          <span className="section-eyebrow border-white/25 bg-white/10 text-white">
+            🤖 {lang === 'sw' ? 'Msaidizi wa AI' : 'AI Assistant'}
+          </span>
+          <h1 className="mt-4 font-heading text-3xl font-extrabold sm:text-4xl">{t('chat.title')}</h1>
+          <p className="mt-2 max-w-2xl text-brand-50/85">{t('assistant.subtitle')}</p>
         </div>
       </section>
 
-      <div className="container mx-auto px-4 py-8 grid lg:grid-cols-3 gap-8">
+      <div className="container mx-auto grid gap-8 px-4 py-8 lg:grid-cols-3">
         {/* Info column */}
-        <aside className="lg:col-span-1 space-y-6">
-          <Card padding="lg">
-            <h2 className="font-bold text-gray-800 mb-2">{t('assistant.how_it_works')}</h2>
-            <ul className="text-sm text-gray-600 space-y-2 list-disc list-inside">
-              <li>{t('assistant.point_describe')}</li>
-              <li>{t('assistant.point_guidance')}</li>
-              <li>{t('assistant.point_urgency')}</li>
-              <li>{t('assistant.point_facilities')}</li>
+        <aside className="space-y-6 lg:col-span-1">
+          <Card padding="lg" className="!rounded-2xl !border-brand-100 !shadow-soft">
+            <h2 className="mb-3 font-heading font-bold text-ink">{t('assistant.how_it_works')}</h2>
+            <ul className="space-y-3 text-sm text-ink/70">
+              {[
+                t('assistant.point_describe'),
+                t('assistant.point_guidance'),
+                t('assistant.point_urgency'),
+                t('assistant.point_facilities'),
+              ].map((point) => (
+                <li key={point} className="flex items-start gap-2">
+                  <span className="mt-0.5 flex h-5 w-5 flex-none items-center justify-center rounded-full bg-emerald-100 text-xs font-bold text-emerald-700">
+                    ✓
+                  </span>
+                  {point}
+                </li>
+              ))}
             </ul>
           </Card>
 
-          <Card padding="lg" className="border-amber-200 bg-amber-50">
-            <h2 className="font-bold text-amber-800 mb-2">⚠️ {t('assistant.safety_title')}</h2>
+          <Card padding="lg" className="!rounded-2xl !border-amber-200 !bg-amber-50">
+            <h2 className="mb-2 font-heading font-bold text-amber-800">
+              ⚠️ {t('assistant.safety_title')}
+            </h2>
             <p className="text-sm text-amber-800">{t('chat.disclaimer')}</p>
-            <p className="text-sm text-amber-900 font-semibold mt-2">{t('assistant.emergency_note')}</p>
+            <p className="mt-2 text-sm font-semibold text-amber-900">{t('assistant.emergency_note')}</p>
           </Card>
 
-          <Card padding="lg">
-            <h2 className="font-bold text-gray-800 mb-3">{t('symptoms.title')}</h2>
+          <Card padding="lg" className="!rounded-2xl !border-brand-100 !shadow-soft">
+            <h2 className="mb-3 font-heading font-bold text-ink">{t('symptoms.title')}</h2>
             <div className="flex flex-wrap gap-2">
               {symptomKeys.map((s) => (
                 <button
                   key={s}
                   onClick={() => send(`${t('assistant.i_have')} ${t(`symptoms.${s}`).toLowerCase()}`)}
                   disabled={sending}
-                  className="px-3 py-1.5 rounded-full text-sm border border-gray-300 bg-white text-gray-700 hover:border-green-500 disabled:opacity-50"
+                  className="rounded-full border border-brand-200 bg-white px-3 py-1.5 text-sm text-ink/70 transition hover:border-emerald-500 hover:text-emerald-700 disabled:opacity-50"
                 >
                   {t(`symptoms.${s}`)}
                 </button>
@@ -105,24 +120,31 @@ function AssistantInner({ locale }: { locale: string }) {
 
         {/* Chat column */}
         <main className="lg:col-span-2">
-          <Card padding="none" className="flex flex-col h-[70vh]">
-            <div ref={scrollRef} className="flex-1 overflow-y-auto p-4 space-y-4">
+          <Card
+            padding="none"
+            className="flex h-[70vh] flex-col overflow-hidden !rounded-2xl !border-brand-100 !shadow-card"
+          >
+            <div ref={scrollRef} className="flex-1 space-y-4 overflow-y-auto p-4">
               {messages.length === 0 && (
-                <div className="h-full flex flex-col items-center justify-center text-center text-gray-400">
-                  <div className="text-5xl mb-3">💬</div>
-                  <p className="max-w-sm">{t('assistant.empty_state')}</p>
+                <div className="flex h-full flex-col items-center justify-center text-center text-ink/40">
+                  <div className="mb-4 flex h-20 w-20 animate-float items-center justify-center rounded-3xl bg-gradient-to-br from-emerald-100 to-brand-100 text-4xl">
+                    💬
+                  </div>
+                  <p className="max-w-sm text-ink/50">{t('assistant.empty_state')}</p>
                 </div>
               )}
               {messages.map((m, i) => (
-                <div
-                  key={i}
-                  className={`flex ${m.role === 'user' ? 'justify-end' : 'justify-start'}`}
-                >
+                <div key={i} className={`flex ${m.role === 'user' ? 'justify-end' : 'justify-start'}`}>
+                  {m.role === 'assistant' && (
+                    <span className="mr-2 mt-1 flex h-8 w-8 flex-none items-center justify-center rounded-full bg-gradient-to-br from-emerald-500 to-brand-600 text-sm text-white">
+                      🤖
+                    </span>
+                  )}
                   <div
-                    className={`max-w-[80%] rounded-2xl px-4 py-2 whitespace-pre-wrap ${
+                    className={`max-w-[80%] whitespace-pre-wrap rounded-2xl px-4 py-2.5 shadow-soft ${
                       m.role === 'user'
-                        ? 'bg-red-600 text-white rounded-br-sm'
-                        : 'bg-gray-100 text-gray-800 rounded-bl-sm'
+                        ? 'rounded-br-sm bg-gradient-to-br from-brand-600 to-brand-700 text-white'
+                        : 'rounded-bl-sm border border-brand-100 bg-white text-ink/80'
                     }`}
                   >
                     {m.content}
@@ -131,7 +153,7 @@ function AssistantInner({ locale }: { locale: string }) {
               ))}
               {sending && (
                 <div className="flex justify-start">
-                  <div className="bg-gray-100 rounded-2xl px-4 py-3">
+                  <div className="rounded-2xl border border-brand-100 bg-white px-4 py-3">
                     <LoadingSpinner size="sm" />
                   </div>
                 </div>
@@ -143,7 +165,7 @@ function AssistantInner({ locale }: { locale: string }) {
                 e.preventDefault();
                 send(input);
               }}
-              className="border-t border-gray-200 p-3 flex gap-2"
+              className="flex gap-2 border-t border-brand-100 bg-white p-3"
             >
               <div className="flex-1">
                 <Input
@@ -165,9 +187,5 @@ function AssistantInner({ locale }: { locale: string }) {
 }
 
 export default function AssistantPage({ params: { locale } }: { params: { locale: string } }) {
-  return (
-    <RequireAuth locale={locale}>
-      <AssistantInner locale={locale} />
-    </RequireAuth>
-  );
+  return <AssistantInner locale={locale} />;
 }

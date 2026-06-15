@@ -5,7 +5,6 @@ import { useTranslations } from 'next-intl';
 import { Button, Card, Badge, LoadingSpinner } from '@medpulse/ui';
 import { apiClient } from '@medpulse/api-client';
 import { GPSDetector } from '@/components/GPSDetector';
-import { RequireAuth } from '@/lib/auth/RequireAuth';
 
 // Nairobi Metropolitan quick-pick locations (Nairobi, Kiambu, Machakos, Kajiado).
 const METRO_LOCATIONS: Array<{ id: string; en: string; sw: string; lat: number; lng: number }> = [
@@ -107,19 +106,26 @@ function FacilitiesInner({ locale }: { locale: string }) {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      <section className="bg-gradient-to-r from-red-600 to-cyan-600 text-white py-10">
+    <div className="min-h-screen bg-[#f6fbfc]">
+      <section className="relative isolate overflow-hidden bg-gradient-to-br from-brand-800 to-brand-950 py-14 text-white">
+        <div className="absolute inset-0 -z-10 bg-hero-mesh" />
+        <div className="absolute inset-0 -z-10 medical-cross-pattern opacity-30" />
         <div className="container mx-auto px-4">
-          <h1 className="text-3xl font-bold mb-2">🏥 {t('facility.find_facilities')}</h1>
-          <p className="opacity-90">{t('facilities_page.subtitle')}</p>
+          <span className="section-eyebrow border-white/25 bg-white/10 text-white">
+            🏥 {lang === 'sw' ? 'Vituo vya Afya' : 'Healthcare Facilities'}
+          </span>
+          <h1 className="mt-4 font-heading text-3xl font-extrabold sm:text-4xl">
+            {t('facility.find_facilities')}
+          </h1>
+          <p className="mt-2 max-w-2xl text-brand-50/85">{t('facilities_page.subtitle')}</p>
         </div>
       </section>
 
-      <div className="container mx-auto px-4 py-8 grid lg:grid-cols-3 gap-8">
+      <div className="container mx-auto grid gap-8 px-4 py-8 lg:grid-cols-3">
         {/* Controls */}
-        <aside className="lg:col-span-1 space-y-6">
-          <Card padding="lg">
-            <h2 className="font-bold text-gray-800 mb-3">{t('location.near_me')}</h2>
+        <aside className="space-y-6 lg:col-span-1">
+          <Card padding="lg" className="!rounded-2xl !border-brand-100 !shadow-soft">
+            <h2 className="mb-3 font-heading font-bold text-ink">{t('location.near_me')}</h2>
             <GPSDetector
               language={lang}
               onLocationDetected={(loc) => {
@@ -132,9 +138,9 @@ function FacilitiesInner({ locale }: { locale: string }) {
             />
           </Card>
 
-          <Card padding="lg">
-            <h2 className="font-bold text-gray-800 mb-1">{t('facilities_page.metro_title')}</h2>
-            <p className="text-sm text-gray-500 mb-3">{t('facilities_page.metro_hint')}</p>
+          <Card padding="lg" className="!rounded-2xl !border-brand-100 !shadow-soft">
+            <h2 className="mb-1 font-heading font-bold text-ink">{t('facilities_page.metro_title')}</h2>
+            <p className="mb-3 text-sm text-ink/50">{t('facilities_page.metro_hint')}</p>
             <div className="flex flex-wrap gap-2">
               {METRO_LOCATIONS.map((loc) => {
                 const label = lang === 'sw' ? loc.sw : loc.en;
@@ -143,10 +149,10 @@ function FacilitiesInner({ locale }: { locale: string }) {
                   <button
                     key={loc.id}
                     onClick={() => pickCity(loc)}
-                    className={`px-3 py-1.5 rounded-full text-sm border transition ${
+                    className={`rounded-full border px-3 py-1.5 text-sm transition ${
                       isActive
-                        ? 'bg-red-600 text-white border-red-600'
-                        : 'bg-white text-gray-700 border-gray-300 hover:border-red-500'
+                        ? 'border-brand-600 bg-brand-600 text-white shadow-soft'
+                        : 'border-brand-200 bg-white text-ink/70 hover:border-brand-500 hover:text-brand-700'
                     }`}
                   >
                     {label}
@@ -156,13 +162,15 @@ function FacilitiesInner({ locale }: { locale: string }) {
             </div>
           </Card>
 
-          <Card padding="lg">
-            <h2 className="font-bold text-gray-800 mb-3">{t('common.filter')}</h2>
+          <Card padding="lg" className="!rounded-2xl !border-brand-100 !shadow-soft">
+            <h2 className="mb-3 font-heading font-bold text-ink">{t('common.filter')}</h2>
             <div className="flex flex-wrap gap-2">
               <button
                 onClick={() => onType('')}
-                className={`px-3 py-1.5 rounded-full text-sm border ${
-                  type === '' ? 'bg-cyan-600 text-white border-cyan-600' : 'bg-white text-gray-700 border-gray-300'
+                className={`rounded-full border px-3 py-1.5 text-sm transition ${
+                  type === ''
+                    ? 'border-brand-600 bg-brand-600 text-white'
+                    : 'border-brand-200 bg-white text-ink/70 hover:border-brand-500'
                 }`}
               >
                 {t('facilities_page.all_types')}
@@ -171,8 +179,10 @@ function FacilitiesInner({ locale }: { locale: string }) {
                 <button
                   key={ft}
                   onClick={() => onType(ft)}
-                  className={`px-3 py-1.5 rounded-full text-sm border ${
-                    type === ft ? 'bg-cyan-600 text-white border-cyan-600' : 'bg-white text-gray-700 border-gray-300'
+                  className={`rounded-full border px-3 py-1.5 text-sm transition ${
+                    type === ft
+                      ? 'border-brand-600 bg-brand-600 text-white'
+                      : 'border-brand-200 bg-white text-ink/70 hover:border-brand-500'
                   }`}
                 >
                   {t(`facility.${ft}`)}
@@ -185,9 +195,9 @@ function FacilitiesInner({ locale }: { locale: string }) {
         {/* Results */}
         <main className="lg:col-span-2">
           {activeLabel && (
-            <p className="text-sm text-gray-600 mb-4">
+            <p className="mb-4 text-sm text-ink/60">
               📍 {t('facilities_page.showing_near')}{' '}
-              <span className="font-semibold">{activeLabel}</span>
+              <span className="font-semibold text-brand-700">{activeLabel}</span>
             </p>
           )}
 
@@ -198,18 +208,21 @@ function FacilitiesInner({ locale }: { locale: string }) {
           )}
 
           {!loading && error && (
-            <div className="rounded-md bg-red-50 border border-red-200 p-4 text-red-700">{error}</div>
+            <div className="rounded-2xl border border-red-200 bg-red-50 p-4 text-red-700">{error}</div>
           )}
 
           {!loading && !error && !searched && (
-            <Card padding="lg">
-              <p className="text-gray-600">{t('facilities_page.empty_prompt')}</p>
+            <Card padding="lg" className="!rounded-2xl !border-brand-100 !shadow-soft">
+              <div className="flex flex-col items-center py-8 text-center">
+                <div className="mb-3 text-5xl">🗺️</div>
+                <p className="max-w-sm text-ink/60">{t('facilities_page.empty_prompt')}</p>
+              </div>
             </Card>
           )}
 
           {!loading && !error && searched && results.length === 0 && (
-            <Card padding="lg">
-              <p className="text-gray-600">{t('facilities_page.no_results')}</p>
+            <Card padding="lg" className="!rounded-2xl !border-brand-100 !shadow-soft">
+              <p className="text-ink/60">{t('facilities_page.no_results')}</p>
             </Card>
           )}
 
@@ -237,12 +250,25 @@ function FacilityCard({
     facility.distanceMeters != null ? (facility.distanceMeters / 1000).toFixed(1) : null;
   const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(facility.name)}`;
 
+  const typeIcon: Record<string, string> = {
+    hospital: '🏥',
+    clinic: '🩺',
+    pharmacy: '💊',
+    laboratory: '🔬',
+    ambulance: '🚑',
+    emergency_center: '🚨',
+    health_post: '➕',
+  };
+
   return (
-    <Card padding="lg" hover>
-      <div className="flex items-start justify-between gap-4">
+    <Card padding="lg" hover className="hover-lift !rounded-2xl !border-brand-100 !shadow-soft">
+      <div className="flex items-start gap-4">
+        <span className="flex h-12 w-12 flex-none items-center justify-center rounded-xl bg-gradient-to-br from-brand-100 to-brand-50 text-2xl">
+          {typeIcon[facility.type] ?? '🏥'}
+        </span>
         <div className="flex-1">
-          <div className="flex items-center gap-2 flex-wrap">
-            <h3 className="text-lg font-bold text-gray-800">{facility.name}</h3>
+          <div className="flex flex-wrap items-center gap-2">
+            <h3 className="font-heading text-lg font-bold text-ink">{facility.name}</h3>
             {facility.type && <Badge variant="info">{t(`facility.${facility.type}`)}</Badge>}
             {facility.isOpen != null &&
               (facility.isOpen ? (
@@ -251,10 +277,10 @@ function FacilityCard({
                 <Badge variant="neutral">{lang === 'sw' ? 'Imefungwa' : 'Closed'}</Badge>
               ))}
           </div>
-          <p className="text-sm text-gray-500 mt-1">
+          <p className="mt-1 text-sm text-ink/50">
             {[facility.ward, facility.county].filter(Boolean).join(', ')}
             {km && (
-              <span className="ml-2 text-cyan-700 font-medium">
+              <span className="ml-2 font-semibold text-brand-700">
                 · {km} km {t('location.distance').toLowerCase()}
               </span>
             )}
@@ -262,7 +288,7 @@ function FacilityCard({
         </div>
       </div>
 
-      <div className="flex flex-wrap gap-2 mt-4">
+      <div className="mt-4 flex flex-wrap gap-2">
         {facility.phone && (
           <a href={`tel:${facility.phone}`}>
             <Button variant="primary" size="sm">
@@ -281,9 +307,5 @@ function FacilityCard({
 }
 
 export default function FacilitiesPage({ params: { locale } }: { params: { locale: string } }) {
-  return (
-    <RequireAuth locale={locale}>
-      <FacilitiesInner locale={locale} />
-    </RequireAuth>
-  );
+  return <FacilitiesInner locale={locale} />;
 }

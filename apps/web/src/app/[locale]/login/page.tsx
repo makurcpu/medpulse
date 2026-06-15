@@ -6,11 +6,15 @@ import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { Button, Card, Input } from '@medpulse/ui';
 import { useAuth } from '@/lib/auth/AuthProvider';
+import { isAuthConfigured } from '@/lib/supabase/client';
+import { PulseLogo } from '@/components/Header';
 
 export default function LoginPage({ params: { locale } }: { params: { locale: string } }) {
   const t = useTranslations();
   const router = useRouter();
   const { signIn, user } = useAuth();
+  const sw = locale === 'sw';
+  const authReady = isAuthConfigured();
 
   const [email, setEmail] = React.useState('');
   const [password, setPassword] = React.useState('');
@@ -41,15 +45,30 @@ export default function LoginPage({ params: { locale } }: { params: { locale: st
   };
 
   return (
-    <div className="min-h-[calc(100vh-4rem)] bg-gray-50 flex items-center justify-center px-4 py-12">
-      <div className="w-full max-w-md">
-        <div className="text-center mb-6">
-          <div className="text-5xl mb-2">💓</div>
-          <h1 className="text-2xl font-bold text-gray-800">{t('auth.login_title')}</h1>
-          <p className="text-gray-500">{t('auth.login_subtitle')}</p>
+    <div className="relative flex min-h-[calc(100vh-6rem)] items-center justify-center overflow-hidden bg-gradient-to-br from-brand-800 to-brand-950 px-4 py-14">
+      <div className="absolute inset-0 bg-hero-mesh" />
+      <div className="absolute inset-0 medical-cross-pattern opacity-30" />
+      <div className="absolute -left-20 top-10 h-72 w-72 animate-blob rounded-full bg-brand-400/20 blur-3xl" />
+
+      <div className="relative w-full max-w-md">
+        <div className="mb-6 text-center text-white">
+          <div className="mb-3 flex justify-center">
+            <PulseLogo className="h-14 w-14" />
+          </div>
+          <h1 className="font-heading text-3xl font-extrabold">{t('auth.login_title')}</h1>
+          <p className="mt-1 text-brand-50/80">{t('auth.login_subtitle')}</p>
         </div>
 
-        <Card padding="lg">
+        <Card padding="lg" className="!rounded-3xl !border-white/40 !shadow-glow">
+          {!authReady && (
+            <div className="mb-4 rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm text-amber-800">
+              ℹ️{' '}
+              {sw
+                ? 'Akaunti bado hazijawashwa kwenye seva hii. Unaweza kutumia kutafuta vituo na msaidizi wa afya bila kuingia.'
+                : 'Accounts are not enabled on this server yet. You can still use facility search and the health assistant without signing in.'}
+            </div>
+          )}
+
           <form onSubmit={handleSubmit} className="space-y-4">
             <Input
               label={t('auth.email')}
@@ -70,19 +89,28 @@ export default function LoginPage({ params: { locale } }: { params: { locale: st
             />
 
             {error && (
-              <div className="rounded-md bg-red-50 border border-red-200 p-3 text-sm text-red-700">
+              <div className="rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-700">
                 {error}
               </div>
             )}
 
-            <Button type="submit" variant="primary" fullWidth loading={submitting}>
+            <Button type="submit" variant="primary" fullWidth loading={submitting} disabled={!authReady}>
               {t('auth.sign_in')}
             </Button>
           </form>
 
-          <p className="mt-6 text-center text-sm text-gray-600">
+          <div className="mt-5 text-center">
+            <Link
+              href={`/${locale}/facilities`}
+              className="text-sm font-medium text-brand-700 hover:underline"
+            >
+              {sw ? '← Endelea bila kuingia' : '← Continue without signing in'}
+            </Link>
+          </div>
+
+          <p className="mt-4 text-center text-sm text-ink/60">
             {t('auth.no_account')}{' '}
-            <Link href={`/${locale}/signup`} className="text-red-600 font-medium hover:underline">
+            <Link href={`/${locale}/signup`} className="font-semibold text-brand-700 hover:underline">
               {t('auth.sign_up')}
             </Link>
           </p>

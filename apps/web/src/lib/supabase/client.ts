@@ -4,6 +4,13 @@ import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 
 let client: SupabaseClient | null = null;
 
+/** Whether Supabase auth env vars are present (auth features enabled). */
+export function isAuthConfigured(): boolean {
+  return Boolean(
+    process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
+  );
+}
+
 /**
  * Browser-side Supabase client using the public anon key.
  * Returns null when env vars are not configured so the UI can still render
