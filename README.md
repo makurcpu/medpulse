@@ -3,6 +3,8 @@
 **Tagline (Swahili)**: "Afya Yako, Msaada Wako" (Your Health, Your Help)  
 **Tagline (English)**: "Healthcare Access at Your Fingertips"
 
+> **Standalone repo:** MedPulse is separate from [SocialMindAI](https://github.com/makurcpu/socialmindai). Deploy to Vercel project `medpulse` with its own Supabase database. See [REPOSITORIES.md](./REPOSITORIES.md).
+
 ## 🎯 Overview
 
 MedPulse is a comprehensive Swahili-first emergency healthcare platform for Kenya, providing:
@@ -19,11 +21,11 @@ MedPulse is a comprehensive Swahili-first emergency healthcare platform for Keny
 This is a Turborepo monorepo containing:
 
 ```
-medpulse/
+.
 ├── apps/
 │   ├── web/                 # Next.js web application
 │   ├── mobile/              # React Native (Expo) mobile app
-│   └── admin/               # Admin dashboard
+│   └── admin/               # Admin dashboard (planned)
 ├── packages/
 │   ├── shared/              # Shared TypeScript types and utilities
 │   ├── ui/                  # Shared React components
@@ -51,7 +53,7 @@ medpulse/
 
 ```bash
 # Clone repository
-git clone <your-repo>
+git clone https://github.com/makurcpu/medpulse.git
 cd medpulse
 
 # Install dependencies
